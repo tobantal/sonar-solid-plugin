@@ -28,16 +28,31 @@ SonarJava 8.2.0.36672; плагин собран против sonar-plugin-api 1
 
 ## Сборка и установка
 
+Требования: Java 17+, Maven 3.9+.
+
+Если под рукой нет SonarQube - тестовый инстанс поднимается одной
+командой:
+
+```bash
+docker run -d --name sonarqube -p 9000:9000 sonarqube:10.7-community
+# http://127.0.0.1:9000, первый вход admin/admin -> смена пароля
+```
+
+Токен для сканера: **My Account** -> **Security** -> **Generate Tokens**.
+
+Сборка плагина и установка:
+
 ```bash
 cd sonar-solid-plugin
 mvn package -DskipTests
 # -> target/sonar-solid-plugin-0.1.0.jar
 
 cp target/sonar-solid-plugin-0.1.0.jar $SONARQUBE_HOME/extensions/plugins/
+# для docker-инстанса:
+#   docker cp target/sonar-solid-plugin-0.1.0.jar sonarqube:/opt/sonarqube/extensions/plugins/
+#   docker restart sonarqube
 # перезапустить SonarQube (плагины подхватываются только на старте)
 ```
-
-Требования: Java 17+, Maven 3.9+.
 
 В SonarQube: **Rules** -> поиск по репозиторию `solid`; затем в
 **Quality Profiles** скопировать «Sonar way» и активировать пять
@@ -110,8 +125,9 @@ LSP/ISP (но помечен DIP: классовая иерархия сама �
 
 - только Java: правила идут в SonarJava, для Kotlin нужен отдельный
   инструмент (у sonar-kotlin нет API custom rules);
-- иерархия и аннотации должны резолвиться анализатором (`sonar.java.libraries`
-  для scanner CLI), недоступный родитель - правило молчит;
+- иерархия и аннотации должны резолвиться анализатором: для Maven/Gradle
+  это автоматически, для scanner CLI - вручную через `sonar.java.binaries`/
+  `sonar.java.libraries`; недоступный родитель - правило молчит;
 - дефолтные правила SonarQube местами противоречат SOLID: `java:S1186`
   официально советует «исправить» пустой методом через
   `throw new UnsupportedOperationException` - то есть рекомендует
