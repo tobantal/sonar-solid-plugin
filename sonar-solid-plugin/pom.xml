@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>ru.company.sonar</groupId>
+  <artifactId>sonar-solid-plugin</artifactId>
+  <version>0.1.0</version>
+  <packaging>sonar-plugin</packaging>
+
+  <name>SonarQube SOLID Plugin</name>
+  <description>Custom rules for SonarJava: automatic detection of LSP and ISP violations in the class hierarchy</description>
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <maven.compiler.release>17</maven.compiler.release>
+    <sonar.pluginClass>ru.company.sonar.solid.SolidPlugin</sonar.pluginClass>
+    <sonar-plugin-api.version>10.2.0.1908</sonar-plugin-api.version>
+    <sonar-java.version>8.2.0.36672</sonar-java.version>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.sonarsource.api.plugin</groupId>
+      <artifactId>sonar-plugin-api</artifactId>
+      <version>${sonar-plugin-api.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.sonarsource.java</groupId>
+      <artifactId>sonar-java-plugin</artifactId>
+      <version>${sonar-java.version}</version>
+      <type>sonar-plugin</type>
+      <scope>provided</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.sonarsource.sonar-packaging-maven-plugin</groupId>
+        <artifactId>sonar-packaging-maven-plugin</artifactId>
+        <version>1.25.1.3002</version>
+        <extensions>true</extensions>
+        <configuration>
+          <requiredForLanguages>java</requiredForLanguages>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>
