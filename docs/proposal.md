@@ -3,7 +3,8 @@
 > Предложение для команды архитекторов, сопровождающей SonarQube.
 > Прототип собран и проверен сквозным прогоном: SonarQube 10.7.0.96327
 > (Community, docker), sonar-java 8.2.0.36672 (штатный анализатор сборки
-> SonarQube 10), сканер sonar-scanner 6.2.1. Код: `sonar-solid-plugin/`,
+> SonarQube 10), скан демо - штатным `mvn sonar:sonar`
+> (sonar-maven-plugin 5.1). Код: `sonar-solid-plugin/`,
 > демо-проект: `sonar-solid-plugin-demo/` (обе папки - в корне репозитория).
 
 ## 1. Контекст
@@ -625,8 +626,9 @@ curl -u $TOKEN: -X POST "$SQ/api/qualityprofiles/add_project" \
 подавления), Spring-кейсы для SRP/OCP (@Service-сервис с `@Value`,
 `@ConfigurationProperties`-класс без `@Configuration`, контрольный
 `@Configuration`-класс с `@Value` внутри - все чисто) и классовые
-иерархии для DIP. Скан: `sonar-scanner` с `sonar.java.binaries=classes`
-и `sonar.java.libraries=libs` (Spring-записи для резолюции аннотаций).
+иерархии для DIP. Демо - обычный Maven-проект (spring-boot-starter-parent),
+скан: `mvn clean verify sonar:sonar`; classpath для резолюции аннотаций
+плагин получает из зависимостей Maven автоматически.
 
 Результат (SonarQube 10.7.0.96327, Community, полный комплект):
 все правила - MINOR / Maintainability impact LOW.

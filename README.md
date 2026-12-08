@@ -7,7 +7,9 @@ Spring-Java проекту: правила работают по аннотац�
 
 Проверено на SonarQube 10.7.0.96327 (Community, docker) с штатным
 SonarJava 8.2.0.36672; плагин собран против sonar-plugin-api 10.2
-(та же версия, против которой собран SonarJava).
+(та же версия, против которой собран SonarJava). Оба проекта -
+независимые Maven-проекты, общего pom нет, каждый собирается сам:
+`mvn package` для плагина, `mvn clean verify sonar:sonar` для демо.
 
 ## Пять правил
 
@@ -61,10 +63,13 @@ done
 
 ```bash
 cd sonar-solid-plugin-demo
-./download-libs.sh                          # 3 Spring-записи в libs/ для резолюции аннотаций
-javac -cp "libs/*" -d classes $(find src -name "*.java")
-sonar-scanner -Dsonar.login=<token>          # sonar-project.properties уже настроен
+mvn clean verify sonar:sonar -Dsonar.host.url=http://127.0.0.1:9000 -Dsonar.token=<token>
 ```
+
+Обычный Maven-проект (spring-boot-starter-parent): `sonar.projectKey`
+зашит в pom (`solid-plugin-demo`), classpath для резолюции Spring-аннотаций
+анализатор получает из зависимостей автоматически. Хост и токен
+задаются параметрами командной строки, в pom не зашиваются.
 
 Ожидаемый результат - ровно 13 issues, все точные:
 
