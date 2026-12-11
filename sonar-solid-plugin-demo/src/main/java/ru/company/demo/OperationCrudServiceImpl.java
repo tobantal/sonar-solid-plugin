@@ -2,6 +2,7 @@ package ru.company.demo;
 
 import java.util.List;
 
+/** Read-only сервис, write-методы бросают исключения: 2 срабатывания LSP + 1 DIP (наследование класса). */
 public class OperationCrudServiceImpl extends BaseCrudService<Long, String> {
 
     @Override

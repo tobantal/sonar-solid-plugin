@@ -5,6 +5,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
+/** Контрольный composition root: @Value внутри @Configuration легален, OCP не срабатывает. */
 public class PaymentConfig {
 
     @Value("${payment.recent-days:7}")

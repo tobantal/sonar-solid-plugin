@@ -1,5 +1,6 @@
 package ru.company.demo;
 
+/** Наследник шаблонного метода: DIP (extends класса); пустой хук beforeBuild подавлен через @SuppressWarnings - контроль подавления. */
 public class MonthlyReportGenerator extends ReportGenerator {
 
     @Override

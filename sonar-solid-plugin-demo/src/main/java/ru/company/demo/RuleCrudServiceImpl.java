@@ -2,6 +2,7 @@ package ru.company.demo;
 
 import java.util.List;
 
+/** Контрольный класс: полная реализация контракта, чист по ISP/LSP; помечается только DIP (наследование класса). */
 public class RuleCrudServiceImpl extends BaseCrudService<Long, String> {
 
     @Override

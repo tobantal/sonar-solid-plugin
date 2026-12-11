@@ -2,6 +2,7 @@ package ru.company.demo;
 
 import java.util.List;
 
+/** Read-only сервис, вынужденный «реализовывать» write-методы пустышками: 3 срабатывания ISP + 1 DIP (наследование класса). */
 public class ScengineCrudServiceImpl extends BaseCrudService<Long, String> {
 
     @Override
